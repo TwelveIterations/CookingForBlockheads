@@ -26,7 +26,7 @@ fabricLoader = { module = "net.fabricmc:fabric-loader", version.ref = "fabricLoa
 mixin = { module = "org.spongepowered:mixin", version = "0.8.7" }
 
 [plugins]
-fabricLoom = { id = "net.fabricmc.fabric-loom", version = "1.14-SNAPSHOT" }
+fabricLoom = { id = "net.fabricmc.fabric-loom", version = "1.19-SNAPSHOT" }
 modDevGradle = { id = "net.neoforged.moddev", version = "2.0.141" }
 forgeGradle = { id = "net.minecraftforge.gradle", version = "[7,8)" }
 mixin = { id = "org.spongepowered.mixin", version = "0.7-SNAPSHOT" }
