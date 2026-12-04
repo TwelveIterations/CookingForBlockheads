@@ -1,2 +1,1 @@
-- Fixed kitchen menu not closing like other containers do
-- Fixed invalid items in favorites
+- Fixed inconsistencies around bottle fluid amounts and fluid units across loaders
