@@ -1,2 +1,2 @@
-- Fixed kitchen menu not closing like other containers do
-- Fixed invalid items in favorites
+- Fixed inconsistencies around bottle fluid amounts and fluid units across loaders
+- Fixed Milk Jar and Sink only providing Milk/Water if they had more than one bucket remaining
