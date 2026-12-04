@@ -1,3 +1,1 @@
-- Fixed kitchen menu not closing like other containers do
-- Fixed invalid items in favorites
-- Fixed toast recipes missing safeguards to not prevent loading should third party toast mods change
+- Fixed inconsistencies around bottle fluid amounts and fluid units across loaders
