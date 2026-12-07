@@ -1,7 +1,7 @@
 package net.blay09.mods.cookingforblockheads.block;
 
 import net.blay09.mods.cookingforblockheads.FluidBucketInteraction;
-import net.blay09.mods.cookingforblockheads.FluidUnits;
+import net.blay09.mods.balm.platform.fluid.FluidVolume;
 import net.blay09.mods.cookingforblockheads.compat.Compat;
 import net.blay09.mods.cookingforblockheads.block.entity.MilkJarBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -73,9 +73,9 @@ public class MilkJarBlock extends BaseKitchenBlock implements BucketPickup {
     @Override
     public ItemStack pickupBlock(@Nullable LivingEntity entity, LevelAccessor level, BlockPos pos, BlockState state) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (blockEntity instanceof MilkJarBlockEntity milkJar && milkJar.getFluidTank().getAmount(0) >= FluidUnits.BUCKET) {
-            long drained = milkJar.getFluidTank().drain(0, Compat.getMilkFluid(), FluidUnits.BUCKET, false);
-            return drained >= FluidUnits.BUCKET ? new ItemStack(Items.MILK_BUCKET) : ItemStack.EMPTY;
+        if (blockEntity instanceof MilkJarBlockEntity milkJar && milkJar.getFluidTank().getAmountAsVolume(0).isAtLeast(FluidVolume.BUCKET)) {
+            final var drained = milkJar.getFluidTank().drain(0, Compat.getMilkFluid(), FluidVolume.BUCKET, false);
+            return drained.isAtLeast(FluidVolume.BUCKET) ? new ItemStack(Items.MILK_BUCKET) : ItemStack.EMPTY;
         }
         return ItemStack.EMPTY;
     }

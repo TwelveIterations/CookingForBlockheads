@@ -1,6 +1,6 @@
 package net.blay09.mods.cookingforblockheads.block.entity;
 
-import net.blay09.mods.cookingforblockheads.FluidUnits;
+import net.blay09.mods.balm.platform.fluid.FluidVolume;
 import net.blay09.mods.balm.platform.fluid.BalmFluidTankProvider;
 import net.blay09.mods.balm.platform.fluid.DefaultFluidTank;
 import net.blay09.mods.balm.platform.fluid.FluidTank;
@@ -46,7 +46,7 @@ public class SinkBlockEntity extends BlockEntity implements BalmFluidTankProvide
     private boolean isDirty;
     private boolean hasSaltFilter;
     private final KitchenRecipeProvider recipeProvider = () -> hasSaltFilter ? Set.of(SALT_FILTER_SOURCE) : Set.of();
-    private final DefaultFluidTank sinkTank = new DefaultFluidTank(16 * FluidUnits.BUCKET) {
+    private final DefaultFluidTank sinkTank = new DefaultFluidTank(FluidVolume.buckets(16)) {
 
         @Override
         public Fluid getFluid(int slot) {
@@ -125,13 +125,13 @@ public class SinkBlockEntity extends BlockEntity implements BalmFluidTankProvide
 
     @Override
     public void saveAdditional(ValueOutput output) {
-        FluidUnits.serialize(sinkTank, output.child("FluidTank"));
+        sinkTank.serialize(output.child("FluidTank"));
         output.putBoolean("HasSaltFilter", hasSaltFilter);
     }
 
     @Override
     public void loadAdditional(ValueInput input) {
-        input.child("FluidTank").ifPresent(tankInput -> FluidUnits.deserialize(sinkTank, tankInput, 16 * FluidUnits.BUCKET));
+        input.child("FluidTank").ifPresent(sinkTank::deserialize);
         hasSaltFilter = input.getBooleanOr("HasSaltFilter", false);
     }
 
@@ -176,19 +176,19 @@ public class SinkBlockEntity extends BlockEntity implements BalmFluidTankProvide
     private record SinkIngredientToken(SinkBlockEntity milkJar, ItemStack itemStack, int count) implements IngredientToken {
         @Override
         public ItemStack peek() {
-            final var drained = milkJar.getFluidTank().drain(0, Compat.getMilkFluid(), FluidUnits.BUCKET, true);
-            return drained >= FluidUnits.BUCKET ? itemStack : ItemStack.EMPTY;
+            final var drained = milkJar.getFluidTank().drain(0, Compat.getMilkFluid(), FluidVolume.BUCKET, true);
+            return drained.isAtLeast(FluidVolume.BUCKET) ? itemStack : ItemStack.EMPTY;
         }
 
         @Override
         public ItemStack consume() {
-            final var drained = milkJar.getFluidTank().drain(0, Compat.getMilkFluid(), FluidUnits.BUCKET, false);
-            return drained >= FluidUnits.BUCKET ? itemStack : ItemStack.EMPTY;
+            final var drained = milkJar.getFluidTank().drain(0, Compat.getMilkFluid(), FluidVolume.BUCKET, false);
+            return drained.isAtLeast(FluidVolume.BUCKET) ? itemStack : ItemStack.EMPTY;
         }
 
         @Override
         public ItemStack restore(ItemStack itemStack) {
-            milkJar.getFluidTank().fill(0, Compat.getMilkFluid(), FluidUnits.BUCKET, false);
+            milkJar.getFluidTank().fill(0, Compat.getMilkFluid(), FluidVolume.BUCKET, false);
             return ItemStack.EMPTY;
         }
 
@@ -204,7 +204,7 @@ public class SinkBlockEntity extends BlockEntity implements BalmFluidTankProvide
             for (final var waterItem : BuiltInRegistries.ITEM.getTagOrEmpty(ModItemTags.WATER))
                 if (ingredient.acceptsItem(waterItem)) {
                     final var waterUnitsUsed = ingredientTokens.size();
-                    final var waterUnitsAvailable = sink.getFluidTank().getAmount(0) / FluidUnits.BUCKET - waterUnitsUsed;
+                    final var waterUnitsAvailable = sink.getFluidTank().getAmountAsVolume(0).wholeUnitsOf(FluidVolume.BUCKET) - waterUnitsUsed;
                     if (waterUnitsAvailable >= 1) {
                         return new SinkIngredientToken(sink, new ItemStack(waterItem), Math.toIntExact(greedy ? waterUnitsAvailable : 1));
                     } else {
@@ -222,7 +222,7 @@ public class SinkBlockEntity extends BlockEntity implements BalmFluidTankProvide
             }
 
             final var waterUnitsUsed = ingredientTokens.size();
-            final var waterUnitsAvailable = sink.getFluidTank().getAmount(0) / FluidUnits.BUCKET - waterUnitsUsed;
+            final var waterUnitsAvailable = sink.getFluidTank().getAmountAsVolume(0).wholeUnitsOf(FluidVolume.BUCKET) - waterUnitsUsed;
             if (waterUnitsAvailable >= 1) {
                 return new SinkIngredientToken(sink, itemStack, Math.toIntExact(greedy ? waterUnitsAvailable : 1));
             } else {

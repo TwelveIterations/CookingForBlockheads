@@ -2,6 +2,7 @@ package net.blay09.mods.cookingforblockheads;
 
 import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.platform.fluid.FluidTank;
+import net.blay09.mods.balm.platform.fluid.FluidVolume;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -30,17 +31,17 @@ public class FluidBucketInteraction {
             return false;
         }
 
-        long transferred = draining ? tank.drain(0, fluid, FluidUnits.BUCKET, true) : tank.fill(0, fluid, FluidUnits.BUCKET, true);
-        if (transferred < FluidUnits.BUCKET) {
+        final var transferred = draining ? tank.drain(0, fluid, FluidVolume.BUCKET, true) : tank.fill(0, fluid, FluidVolume.BUCKET, true);
+        if (transferred.isLessThan(FluidVolume.BUCKET)) {
             return false;
         }
 
         player.setItemInHand(hand, ItemUtils.createFilledResult(heldItem, player, result));
         if (draining) {
-            tank.drain(0, fluid, FluidUnits.BUCKET, false);
+            tank.drain(0, fluid, FluidVolume.BUCKET, false);
             fluid.getPickupSound().ifPresent(sound -> player.playSound(sound, 1f, 1f));
         } else {
-            tank.fill(0, fluid, FluidUnits.BUCKET, false);
+            tank.fill(0, fluid, FluidVolume.BUCKET, false);
             player.playSound(SoundEvents.BUCKET_EMPTY, 1f, 1f);
         }
         return true;

@@ -1,6 +1,6 @@
 package net.blay09.mods.cookingforblockheads.block.entity;
 
-import net.blay09.mods.cookingforblockheads.FluidUnits;
+import net.blay09.mods.balm.platform.fluid.FluidVolume;
 import net.blay09.mods.balm.platform.fluid.BalmFluidTankProvider;
 import net.blay09.mods.balm.platform.fluid.DefaultFluidTank;
 import net.blay09.mods.balm.platform.fluid.FluidTank;
@@ -31,7 +31,7 @@ import java.util.Collection;
 
 public class MilkJarBlockEntity extends BlockEntity implements BalmFluidTankProvider, KitchenItemProviderHolder {
 
-    protected static final long MILK_CAPACITY = 32 * FluidUnits.BUCKET;
+    protected static final FluidVolume MILK_CAPACITY = FluidVolume.buckets(32);
     protected final DefaultFluidTank milkTank = new DefaultFluidTank(MILK_CAPACITY) {
         @Override
         public boolean canFill(int slot, Fluid fluid) {
@@ -55,12 +55,12 @@ public class MilkJarBlockEntity extends BlockEntity implements BalmFluidTankProv
 
     @Override
     public void saveAdditional(ValueOutput output) {
-        FluidUnits.serialize(milkTank, output.child("FluidTank"));
+        milkTank.serialize(output.child("FluidTank"));
     }
 
     @Override
     public void loadAdditional(ValueInput input) {
-        input.child("FluidTank").ifPresent(tankInput -> FluidUnits.deserialize(milkTank, tankInput, MILK_CAPACITY));
+        input.child("FluidTank").ifPresent(milkTank::deserialize);
     }
 
     @Override
@@ -81,20 +81,20 @@ public class MilkJarBlockEntity extends BlockEntity implements BalmFluidTankProv
     private record MilkJarIngredientToken(MilkJarBlockEntity milkJar, ItemStack itemStack, int count) implements IngredientToken {
         @Override
         public ItemStack peek() {
-            final var drained = milkJar.getFluidTank().drain(0, Compat.getMilkFluid(), FluidUnits.BUCKET, true);
-            return drained >= FluidUnits.BUCKET ? itemStack : ItemStack.EMPTY;
+            final var drained = milkJar.getFluidTank().drain(0, Compat.getMilkFluid(), FluidVolume.BUCKET, true);
+            return drained.isAtLeast(FluidVolume.BUCKET) ? itemStack : ItemStack.EMPTY;
         }
 
         @Override
         public ItemStack consume() {
-            final var drained = milkJar.getFluidTank().drain(0, Compat.getMilkFluid(), FluidUnits.BUCKET, false);
-            return drained >= FluidUnits.BUCKET ? itemStack : ItemStack.EMPTY;
+            final var drained = milkJar.getFluidTank().drain(0, Compat.getMilkFluid(), FluidVolume.BUCKET, false);
+            return drained.isAtLeast(FluidVolume.BUCKET) ? itemStack : ItemStack.EMPTY;
         }
 
         @Override
         public ItemStack restore(ItemStack itemStack) {
             if (itemStack.is(ModItemTags.MILK)) {
-                milkJar.getFluidTank().fill(0, Compat.getMilkFluid(), FluidUnits.BUCKET, false);
+                milkJar.getFluidTank().fill(0, Compat.getMilkFluid(), FluidVolume.BUCKET, false);
             }
             return ItemStack.EMPTY;
         }
@@ -111,7 +111,7 @@ public class MilkJarBlockEntity extends BlockEntity implements BalmFluidTankProv
             for (final var milkItem : BuiltInRegistries.ITEM.getTagOrEmpty(ModItemTags.MILK))
                 if (ingredient.acceptsItem(milkItem)) {
                     final var milkUnitsUsed = ingredientTokens.size();
-                    final var milkUnitsAvailable = milkJar.getFluidTank().getAmount(0) / FluidUnits.BUCKET - milkUnitsUsed;
+                    final var milkUnitsAvailable = milkJar.getFluidTank().getAmountAsVolume(0).wholeUnitsOf(FluidVolume.BUCKET) - milkUnitsUsed;
                     if (milkUnitsAvailable >= 1) {
                         return new MilkJarIngredientToken(milkJar, new ItemStack(milkItem), Math.toIntExact(greedy ? milkUnitsAvailable : 1));
                     } else {
@@ -129,7 +129,7 @@ public class MilkJarBlockEntity extends BlockEntity implements BalmFluidTankProv
             }
 
             final var milkUnitsUsed = ingredientTokens.size();
-            final var milkUnitsAvailable = milkJar.getFluidTank().getAmount(0) / FluidUnits.BUCKET - milkUnitsUsed;
+            final var milkUnitsAvailable = milkJar.getFluidTank().getAmountAsVolume(0).wholeUnitsOf(FluidVolume.BUCKET) - milkUnitsUsed;
             if (milkUnitsAvailable >= 1) {
                 return new MilkJarIngredientToken(milkJar, itemStack, Math.toIntExact(greedy ? milkUnitsAvailable : 0));
             } else {
