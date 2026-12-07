@@ -1,1 +1,1 @@
-- Fixed inconsistencies around bottle fluid amounts and fluid units across loaders
+- Updated to Minecraft 26.4
