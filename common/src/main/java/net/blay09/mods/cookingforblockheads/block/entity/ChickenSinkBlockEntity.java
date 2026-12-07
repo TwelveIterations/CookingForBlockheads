@@ -9,7 +9,7 @@ import net.blay09.mods.cookingforblockheads.menu.ChickenSinkMenu;
 import net.blay09.mods.cookingforblockheads.rules.CookingForBlockheadsRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -133,7 +133,7 @@ public class ChickenSinkBlockEntity extends BlockEntity implements BalmMenuProvi
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return BalmBlockEntityUtils.createUpdateTag(registries, this::saveAdditional);
     }
 
@@ -373,7 +373,7 @@ public class ChickenSinkBlockEntity extends BlockEntity implements BalmMenuProvi
             return 0f;
         }
 
-        return Mth.clamp((chickenAge - EGG_INCUBATION_AGE) / (float) -EGG_INCUBATION_AGE, 0f, 1f);
+        return Math.clamp((chickenAge - EGG_INCUBATION_AGE) / (float) -EGG_INCUBATION_AGE, 0f, 1f);
     }
 
     public float getGrowthProgress() {
@@ -381,7 +381,7 @@ public class ChickenSinkBlockEntity extends BlockEntity implements BalmMenuProvi
             return 0f;
         }
 
-        return Mth.clamp((chickenAge - CHICK_GROWTH_AGE) / (float) -CHICK_GROWTH_AGE, 0f, 1f);
+        return Math.clamp((chickenAge - CHICK_GROWTH_AGE) / (float) -CHICK_GROWTH_AGE, 0f, 1f);
     }
 
     public float getEggLayProgress() {
@@ -389,7 +389,7 @@ public class ChickenSinkBlockEntity extends BlockEntity implements BalmMenuProvi
             return 0f;
         }
 
-        return Mth.clamp(eggLayTime / (float) eggLayTimeTarget, 0f, 1f);
+        return Math.clamp(eggLayTime / (float) eggLayTimeTarget, 0f, 1f);
     }
 
     public boolean tryCaptureChicken(Chicken chicken) {

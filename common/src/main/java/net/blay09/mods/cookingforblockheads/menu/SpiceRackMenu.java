@@ -17,17 +17,17 @@ public class SpiceRackMenu extends AbstractContainerMenu {
         this.spiceRack = spiceRack;
 
         for (int i = 0; i < 9; i++) {
-            addSlot(new Slot(spiceRack.getContainer(), i, 8 + i * 18, 18));
+            addSlot(new Slot(spiceRack.getContainer(), i, 8 + i * 18, 18, Slot.Section.CONTAINER));
         }
 
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 9; j++) {
-                addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 50 + i * 18));
+                addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 50 + i * 18, Slot.Section.INVENTORY));
             }
         }
 
         for (int i = 0; i < 9; i++) {
-            addSlot(new Slot(playerInventory, i, 8 + i * 18, 108));
+            addSlot(new Slot(playerInventory, i, 8 + i * 18, 108, Slot.Section.HOTBAR));
         }
     }
 

@@ -18,8 +18,8 @@ import net.minecraft.world.level.material.Fluids;
 
 public class FluidInteractions {
 
-    private static final int BUCKET_VOLUME = FluidUnits.BUCKET;
-    private static final int BOTTLE_VOLUME = FluidUnits.BOTTLE;
+    private static final long BUCKET_VOLUME = FluidUnits.BUCKET;
+    private static final long BOTTLE_VOLUME = FluidUnits.BOTTLE;
 
     public static boolean tryInteractWithWaterTank(FluidTank fluidTank, ItemStack itemStack, Level level, BlockPos pos, Player player, InteractionHand hand) {
         if (itemStack.is(Items.BUCKET) && fluidTank.drain(0, Fluids.WATER, BUCKET_VOLUME, true) == BUCKET_VOLUME) {

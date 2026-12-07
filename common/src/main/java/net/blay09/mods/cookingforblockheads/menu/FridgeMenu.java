@@ -23,18 +23,18 @@ public class FridgeMenu extends AbstractContainerMenu implements IContainerWithD
 
         for (int i = 0; i < numRows; i++) {
             for (int j = 0; j < 9; j++) {
-                addSlot(new Slot(itemHandler, j + i * 9, 8 + j * 18, 18 + i * 18));
+                addSlot(new Slot(itemHandler, j + i * 9, 8 + j * 18, 18 + i * 18, Slot.Section.CONTAINER));
             }
         }
 
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 9; j++) {
-                addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 31 + i * 18 + playerInventoryStart));
+                addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 31 + i * 18 + playerInventoryStart, Slot.Section.INVENTORY));
             }
         }
 
         for (int i = 0; i < 9; i++) {
-            addSlot(new Slot(playerInventory, i, 8 + i * 18, 89 + playerInventoryStart));
+            addSlot(new Slot(playerInventory, i, 8 + i * 18, 89 + playerInventoryStart, Slot.Section.HOTBAR));
         }
 
         fridge.getBaseFridge().getDoorAnimator().openContainer(playerInventory.player);

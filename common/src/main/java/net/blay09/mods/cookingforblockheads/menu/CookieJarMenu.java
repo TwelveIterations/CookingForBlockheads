@@ -29,17 +29,17 @@ public class CookieJarMenu extends AbstractContainerMenu {
         container.startOpen(playerInventory.player);
 
         for (int i = 0; i < SLOT_COUNT; i++) {
-            addSlot(new Slot(container, i, 44 + i * 18, 20));
+            addSlot(new Slot(container, i, 44 + i * 18, 20, Slot.Section.CONTAINER));
         }
 
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 9; j++) {
-                addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 51 + i * 18));
+                addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 51 + i * 18, Slot.Section.INVENTORY));
             }
         }
 
         for (int i = 0; i < 9; i++) {
-            addSlot(new Slot(playerInventory, i, 8 + i * 18, 109));
+            addSlot(new Slot(playerInventory, i, 8 + i * 18, 109, Slot.Section.HOTBAR));
         }
     }
 

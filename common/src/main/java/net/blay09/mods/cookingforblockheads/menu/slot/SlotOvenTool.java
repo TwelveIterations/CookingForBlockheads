@@ -16,8 +16,8 @@ public class SlotOvenTool extends Slot {
 
     private final int iconIndex;
 
-    public SlotOvenTool(Container container, int id, int x, int y, int iconIndex) {
-        super(container, id, x, y);
+    public SlotOvenTool(Container container, int id, int x, int y, int iconIndex, Section section) {
+        super(container, id, x, y, section);
         this.iconIndex = iconIndex;
     }
 

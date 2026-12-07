@@ -106,12 +106,12 @@ public class ChickenSinkRenderer implements BlockEntityRenderer<ChickenSinkBlock
             float relativeYaw = yawDegrees - blockYaw;
             while (relativeYaw > 180f) relativeYaw -= 360f;
             while (relativeYaw < -180f) relativeYaw += 360f;
-            renderState.chicken.yRot = Mth.clamp(relativeYaw, -90f, 90f);
+            renderState.chicken.yRot = Math.clamp(relativeYaw, -90f, 90f);
 
             double horizontalDistance = Math.sqrt(direction.x * direction.x + direction.z * direction.z);
             double pitch = Math.atan2(-direction.y, horizontalDistance);
             float pitchDegrees = (float) Math.toDegrees(pitch);
-            renderState.chicken.xRot = Mth.clamp(pitchDegrees, -60f, 60f);
+            renderState.chicken.xRot = Math.clamp(pitchDegrees, -60f, 60f);
         } else {
             applyIdleAnimation(level, delta, renderState);
         }

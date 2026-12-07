@@ -29,7 +29,7 @@ public class OvenMenu extends AbstractContainerMenu implements IContainerWithDoo
         int offsetX = oven.hasPowerUpgrade() ? -5 : 0;
 
         for (int i = 0; i < 3; i++) {
-            addSlot(new Slot(container, i, 84 + i * 18 + offsetX, 19));
+            addSlot(new Slot(container, i, 84 + i * 18 + offsetX, 19, Slot.Section.INPUT));
         }
 
         addSlot(new SlotOvenFuel(this, container, 3, 61 + offsetX, 59));
@@ -40,22 +40,22 @@ public class OvenMenu extends AbstractContainerMenu implements IContainerWithDoo
 
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                addSlot(new SlotOven(container, 7 + j + i * 3, 84 + j * 18 + offsetX, 41 + i * 18));
+                addSlot(new SlotOven(container, 7 + j + i * 3, 84 + j * 18 + offsetX, 41 + i * 18, Slot.Section.SECOND_INPUT));
             }
         }
 
         for (int i = 0; i < 4; i++) {
-            addSlot(new SlotOvenTool(container, 16 + i, 8, 19 + i * 18, i));
+            addSlot(new SlotOvenTool(container, 16 + i, 8, 19 + i * 18, i, Slot.Section.CONTAINER));
         }
 
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 9; j++) {
-                addSlot(new Slot(playerInventory, j + i * 9 + 9, 30 + j * 18, 111 + i * 18));
+                addSlot(new Slot(playerInventory, j + i * 9 + 9, 30 + j * 18, 111 + i * 18, Slot.Section.INVENTORY));
             }
         }
 
         for (int i = 0; i < 9; i++) {
-            addSlot(new Slot(playerInventory, i, 30 + i * 18, 169));
+            addSlot(new Slot(playerInventory, i, 30 + i * 18, 169, Slot.Section.HOTBAR));
         }
 
         oven.getDoorAnimator().openContainer(playerInventory.player);

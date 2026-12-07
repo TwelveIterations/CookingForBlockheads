@@ -5,6 +5,7 @@ import net.blay09.mods.cookingforblockheads.menu.KitchenMenu;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.Container;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
@@ -29,7 +30,7 @@ public class CraftMatrixFakeSlot extends AbstractFakeSlot {
     private boolean missing = true;
 
     public CraftMatrixFakeSlot(KitchenMenu menu, Container container, int slotId, int x, int y) {
-        super(container, slotId, x, y);
+        super(container, slotId, x, y, Slot.Section.CONTAINER);
         this.menu = menu;
     }
 

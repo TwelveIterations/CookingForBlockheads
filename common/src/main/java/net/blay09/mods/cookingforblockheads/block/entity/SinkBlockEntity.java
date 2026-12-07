@@ -15,7 +15,7 @@ import net.blay09.mods.cookingforblockheads.capability.KitchenRecipeProviderHold
 import net.blay09.mods.cookingforblockheads.compat.Compat;
 import net.blay09.mods.cookingforblockheads.tag.ModItemTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -58,7 +58,7 @@ public class SinkBlockEntity extends BlockEntity implements BalmFluidTankProvide
         }
 
         @Override
-        public int getAmount(int slot) {
+        public long getAmount(int slot) {
             if (!CookingForBlockheadsConfig.getActive().sinkRequiresWater) {
                 return Integer.MAX_VALUE;
             }
@@ -67,7 +67,7 @@ public class SinkBlockEntity extends BlockEntity implements BalmFluidTankProvide
         }
 
         @Override
-        public int getCapacity(int slot) {
+        public long getCapacity(int slot) {
             if (!CookingForBlockheadsConfig.getActive().sinkRequiresWater) {
                 return Integer.MAX_VALUE;
             }
@@ -76,12 +76,12 @@ public class SinkBlockEntity extends BlockEntity implements BalmFluidTankProvide
         }
 
         @Override
-        public int drain(int slot, Fluid fluid, int maxDrain, boolean simulate) {
+        public long drain(int slot, Fluid fluid, long maxDrain, boolean simulate) {
             if (!CookingForBlockheadsConfig.getActive().sinkRequiresWater && fluid == Fluids.WATER) {
                 return maxDrain;
             }
 
-            if (fluid.isSame(Fluids.EMPTY) || !fluid.isSame(fluid)) {
+            if (fluid == Fluids.EMPTY || getFluid(slot) != fluid) {
                 return 0;
             }
 
@@ -91,7 +91,7 @@ public class SinkBlockEntity extends BlockEntity implements BalmFluidTankProvide
         }
 
         @Override
-        public int fill(int slot, Fluid fluid, int maxFill, boolean simulate) {
+        public long fill(int slot, Fluid fluid, long maxFill, boolean simulate) {
             if (!CookingForBlockheadsConfig.getActive().sinkRequiresWater) {
                 return maxFill;
             }
@@ -136,7 +136,7 @@ public class SinkBlockEntity extends BlockEntity implements BalmFluidTankProvide
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return BalmBlockEntityUtils.createUpdateTag(registries, this::saveAdditional);
     }
 
@@ -206,7 +206,7 @@ public class SinkBlockEntity extends BlockEntity implements BalmFluidTankProvide
                     final var waterUnitsUsed = ingredientTokens.size();
                     final var waterUnitsAvailable = sink.getFluidTank().getAmount(0) / FluidUnits.BUCKET - waterUnitsUsed;
                     if (waterUnitsAvailable >= 1) {
-                        return new SinkIngredientToken(sink, new ItemStack(waterItem), greedy ? waterUnitsAvailable : 1);
+                        return new SinkIngredientToken(sink, new ItemStack(waterItem), Math.toIntExact(greedy ? waterUnitsAvailable : 1));
                     } else {
                         return null;
                     }
@@ -224,7 +224,7 @@ public class SinkBlockEntity extends BlockEntity implements BalmFluidTankProvide
             final var waterUnitsUsed = ingredientTokens.size();
             final var waterUnitsAvailable = sink.getFluidTank().getAmount(0) / FluidUnits.BUCKET - waterUnitsUsed;
             if (waterUnitsAvailable >= 1) {
-                return new SinkIngredientToken(sink, itemStack, greedy ? waterUnitsAvailable : 1);
+                return new SinkIngredientToken(sink, itemStack, Math.toIntExact(greedy ? waterUnitsAvailable : 1));
             } else {
                 return null;
             }

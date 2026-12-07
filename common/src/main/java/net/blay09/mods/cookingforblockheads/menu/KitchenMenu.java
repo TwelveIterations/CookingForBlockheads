@@ -90,7 +90,7 @@ public class KitchenMenu extends AbstractContainerMenu {
 
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 9; j++) {
-                addSlot(new Slot(player.getInventory(), j + i * 9 + 9, 8 + j * 18, 92 + i * 18) {
+                addSlot(new Slot(player.getInventory(), j + i * 9 + 9, 8 + j * 18, 92 + i * 18, Slot.Section.INVENTORY) {
                     @Override
                     public void setChanged() {
                         craftablesDirty = true;
@@ -101,7 +101,7 @@ public class KitchenMenu extends AbstractContainerMenu {
         }
 
         for (int i = 0; i < 9; i++) {
-            addSlot(new Slot(player.getInventory(), i, 8 + i * 18, 150) {
+            addSlot(new Slot(player.getInventory(), i, 8 + i * 18, 150, Slot.Section.HOTBAR) {
                 @Override
                 public void setChanged() {
                     craftablesDirty = true;
@@ -633,14 +633,14 @@ public class KitchenMenu extends AbstractContainerMenu {
     public void setRecipesForSelection(List<RecipeWithStatus> recipes) {
         selectionRecipesPending = false;
         recipesForSelection = !recipes.isEmpty() ? recipes : null;
-        recipesForSelectionIndex = recipesForSelection != null ? Mth.clamp(recipesForSelectionIndex, 0, recipesForSelection.size() - 1) : 0;
+        recipesForSelectionIndex = recipesForSelection != null ? Math.clamp(recipesForSelectionIndex, 0, recipesForSelection.size() - 1) : 0;
 
         updateMatrixSlots();
     }
 
     public void nextRecipe(int dir) {
-        if (recipesForSelection != null) {
-            recipesForSelectionIndex = Mth.clamp(recipesForSelectionIndex + dir, 0, recipesForSelection.size() - 1);
+        if (recipesForSelection != null && !recipesForSelection.isEmpty()) {
+            recipesForSelectionIndex = Math.clamp(recipesForSelectionIndex + dir, 0, recipesForSelection.size() - 1);
             updateCraftableSlots();
         }
 

@@ -22,7 +22,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -86,12 +86,12 @@ public class KitchenScreen extends AbstractContainerScreen<KitchenMenu> {
 
         btnPrevRecipe = Button.builder(Component.literal("<"), _ -> menu.nextRecipe(-1))
                 .pos(width / 2 - 79, height / 2 - 51).size(13, 20).build();
-        btnPrevRecipe.visible = false;
+        btnPrevRecipe.setVisible(false);
         addRenderableWidget(btnPrevRecipe);
 
         btnNextRecipe = Button.builder(Component.literal(">"), _ -> menu.nextRecipe(1))
                 .pos(width / 2 - 9, height / 2 - 51).size(13, 20).build();
-        btnNextRecipe.visible = false;
+        btnNextRecipe.setVisible(false);
         addRenderableWidget(btnNextRecipe);
 
         searchBar = new EditBox(minecraft.font, leftPos + imageWidth - 78, topPos - 5, 70, 10, searchBar, Component.empty());
@@ -124,7 +124,8 @@ public class KitchenScreen extends AbstractContainerScreen<KitchenMenu> {
         }
 
         if (menu.getSelectedRecipe() != null && mouseX >= leftPos + 24 && mouseY >= topPos + 20 && mouseX < leftPos + 78 && mouseY < topPos + 74) {
-            Slot slot = ((AbstractContainerScreenAccessor) this).getHoveredSlot();
+            final var hoveredSlot = ((AbstractContainerScreenAccessor) this).callGetHoveredSlot();
+            Slot slot = hoveredSlot != null ? hoveredSlot.slot() : null;
             if (slot instanceof CraftMatrixFakeSlot fakeSlot && fakeSlot.getVisibleStacks().size() > 1) {
                 final var lockedInput = fakeSlot.scrollDisplayListAndLock(deltaY > 0 ? -1 : 1);
                 menu.setLockedInput(fakeSlot.getIngredientIndex(), lockedInput);
@@ -171,7 +172,8 @@ public class KitchenScreen extends AbstractContainerScreen<KitchenMenu> {
             indexWhenClicked = currentOffset;
         }
 
-        Slot mouseSlot = ((AbstractContainerScreenAccessor) this).getHoveredSlot();
+        final var hoveredSlot = ((AbstractContainerScreenAccessor) this).callGetHoveredSlot();
+        Slot mouseSlot = hoveredSlot != null ? hoveredSlot.slot() : null;
         if (mouseSlot instanceof CraftMatrixFakeSlot fakeSlot) {
             if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
                 ItemStack itemStack = mouseSlot.getItem();
@@ -242,20 +244,20 @@ public class KitchenScreen extends AbstractContainerScreen<KitchenMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         if (menu.isScrollOffsetDirty()) {
             setCurrentOffset(currentOffset);
             menu.setScrollOffsetDirty(false);
         }
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, guiTexture, leftPos, topPos - 10, 0, 0, imageWidth, imageHeight + 10, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, guiTexture, leftPos, topPos - 10, 0, 0, imageWidth, imageHeight + 10, 256, 256);
 
         if (mouseClickY != -1) {
             float pixelsPerFilter = (SCROLLBAR_HEIGHT - scrollBarScaledHeight) / (float) Math.max(1,
                     (int) Math.ceil(menu.getItemListCount() / (float) VISIBLE_COLS) - VISIBLE_ROWS);
             if (pixelsPerFilter != 0) {
-                int numberOfFiltersMoved = (int) ((mouseY - mouseClickY) / pixelsPerFilter);
+                int numberOfFiltersMoved = (int) ((graphics.mouseY() - mouseClickY) / pixelsPerFilter);
                 if (numberOfFiltersMoved != lastNumberOfMoves) {
                     setCurrentOffset(indexWhenClicked + numberOfFiltersMoved);
                     lastNumberOfMoves = numberOfFiltersMoved;
@@ -264,11 +266,11 @@ public class KitchenScreen extends AbstractContainerScreen<KitchenMenu> {
         }
 
         if (btnPrevRecipe != null) {
-            btnPrevRecipe.visible = menu.selectionHasRecipeVariants();
+            btnPrevRecipe.setVisible(menu.selectionHasRecipeVariants());
             btnPrevRecipe.active = menu.selectionHasPreviousRecipe();
         }
         if (btnNextRecipe != null) {
-            btnNextRecipe.visible = menu.selectionHasRecipeVariants();
+            btnNextRecipe.setVisible(menu.selectionHasRecipeVariants());
             btnNextRecipe.active = menu.selectionHasNextRecipe();
         }
 
@@ -289,22 +291,22 @@ public class KitchenScreen extends AbstractContainerScreen<KitchenMenu> {
                 }
             }
         } else if (selection.recipeDisplayEntry().display() instanceof FurnaceRecipeDisplay) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, guiTexture, leftPos + 23, topPos + 19, 54, 184, 54, 54, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, guiTexture, leftPos + 23, topPos + 19, 54, 184, 54, 54, 256, 256);
         } else {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, guiTexture, leftPos + 23, topPos + 19, 0, 184, 54, 54, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, guiTexture, leftPos + 23, topPos + 19, 0, 184, 54, 54, 256, 256);
         }
 
         if (selection != null) {
             final var craftableAmount = Component.literal(CookingForBlockheadsClient.formatCount(selection.craftableAmount()));
             final var textWidth = font.width(craftableAmount);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, craftableSprite, leftPos + 23 + 27 - textWidth / 2 - 5, topPos + 76, 7, 6,0xFFFFFFFF);
+            graphics.blitSprite(GuiPipeline.TEXTURED, craftableSprite, leftPos + 23 + 27 - textWidth / 2 - 5, topPos + 76, 7, 6,0xFFFFFFFF);
             graphics.centeredText(font, craftableAmount, leftPos + 23 + 27 + 3, topPos + 75, 0xFFFFFFFF);
         }
 
         if (selection != null) {
             for (CraftMatrixFakeSlot slot : menu.getMatrixSlots()) {
                 if (slot.isLocked() && slot.getVisibleStacks().size() > 1) {
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, guiTexture, leftPos + slot.x, topPos + slot.y, 176, 60, 16, 16, 256, 256);
+                    graphics.blit(GuiPipeline.TEXTURED, guiTexture, leftPos + slot.x, topPos + slot.y, 176, 60, 16, 16, 256, 256);
                 }
             }
         }
@@ -322,23 +324,23 @@ public class KitchenScreen extends AbstractContainerScreen<KitchenMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         if (CookingForBlockheadsConfig.getActive().showIngredientIcon) {
             var poseStack = guiGraphics.pose();
             poseStack.pushMatrix();
             for (Slot slot : menu.slots) {
                 if (slot instanceof CraftableListingFakeSlot fakeSlot) {
                     if (slot.getItem().is(ModItemTags.INGREDIENTS)) {
-                        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, guiTexture, slot.x, slot.y, 176, 76, 16, 16, 256, 256);
+                        guiGraphics.blit(GuiPipeline.TEXTURED, guiTexture, slot.x, slot.y, 176, 76, 16, 16, 256, 256);
                     }
 
                     final var craftable = fakeSlot.getCraftable();
                     if (craftable != null && craftable.missingUtensils()) {
-                        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, guiTexture, slot.x, slot.y, 176, 92, 16, 16, 256, 256);
+                        guiGraphics.blit(GuiPipeline.TEXTURED, guiTexture, slot.x, slot.y, 176, 92, 16, 16, 256, 256);
                     }
 
                     if (craftable != null && isFavoriteItem(craftable.itemStack())) {
-                        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, guiTexture, slot.x, slot.y, 176, 108, 16, 16, 256, 256);
+                        guiGraphics.blit(GuiPipeline.TEXTURED, guiTexture, slot.x, slot.y, 176, 108, 16, 16, 256, 256);
                     }
                 }
             }
@@ -352,8 +354,10 @@ public class KitchenScreen extends AbstractContainerScreen<KitchenMenu> {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractContents(graphics, mouseX, mouseY, a);
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        super.extractContents(graphics);
+
+        final var partialTicks = graphics.partialTicks();
 
         var poseStack = graphics.pose();
         poseStack.pushMatrix();
@@ -367,7 +371,7 @@ public class KitchenScreen extends AbstractContainerScreen<KitchenMenu> {
         poseStack.popMatrix();
 
         for (CraftMatrixFakeSlot matrixSlot : menu.getMatrixSlots()) {
-            matrixSlot.updateSlot(a);
+            matrixSlot.updateSlot(partialTicks);
         }
 
         if (kitchenFeedbackTimeLeft > 0) {
@@ -378,7 +382,7 @@ public class KitchenScreen extends AbstractContainerScreen<KitchenMenu> {
             final var paddingY = 2;
             graphics.fill(leftPos + imageWidth / 2 - textWidth / 2 - paddingX, topPos + topOffset - paddingY, leftPos + imageWidth / 2 + textWidth / 2 + paddingX, topPos + topOffset + font.lineHeight + paddingY - 1, 0xFF000000);
             graphics.centeredText(font, feedback, leftPos + imageWidth / 2, topPos + topOffset, 0xFFFFFFFF);
-            kitchenFeedbackTimeLeft -= a;
+            kitchenFeedbackTimeLeft -= partialTicks;
         }
     }
 

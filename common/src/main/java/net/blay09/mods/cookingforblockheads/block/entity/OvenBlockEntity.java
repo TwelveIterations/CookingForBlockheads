@@ -25,7 +25,7 @@ import net.blay09.mods.cookingforblockheads.util.ItemUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -69,7 +69,7 @@ public class OvenBlockEntity extends BlockEntity implements KitchenItemProcessor
     private static final int COOK_TIME = 200;
     private final DefaultEnergyStorage energyStorage = new DefaultEnergyStorage(10000) {
         @Override
-        public int fill(int maxReceive, boolean simulate) {
+        public long fill(long maxReceive, boolean simulate) {
             if (!simulate) {
                 OvenBlockEntity.this.setChanged();
             }
@@ -78,7 +78,7 @@ public class OvenBlockEntity extends BlockEntity implements KitchenItemProcessor
         }
 
         @Override
-        public int drain(int maxExtract, boolean simulate) {
+        public long drain(long maxExtract, boolean simulate) {
             if (!simulate) {
                 OvenBlockEntity.this.setChanged();
             }
@@ -208,7 +208,7 @@ public class OvenBlockEntity extends BlockEntity implements KitchenItemProcessor
 
         int burnPotential = 200 - furnaceBurnTime;
         if (hasPowerUpgrade && burnPotential > 0 && shouldConsumeFuel()) {
-            furnaceBurnTime += energyStorage.drain(burnPotential, false);
+            furnaceBurnTime = (int) (furnaceBurnTime + energyStorage.drain(burnPotential, false));
         }
 
         if (furnaceBurnTime > 0) {
@@ -380,12 +380,12 @@ public class OvenBlockEntity extends BlockEntity implements KitchenItemProcessor
         output.putShort("CurrentItemBurnTime", (short) currentItemBurnTime);
         output.putIntArray("CookTimes", ArrayUtils.clone(slotCookTime));
         output.putBoolean("HasPowerUpgrade", hasPowerUpgrade);
-        output.putInt("EnergyStored", energyStorage.getEnergy());
+        output.putLong("EnergyStored", energyStorage.getEnergy());
         output.storeNullable("CustomNameV2", ComponentSerialization.CODEC, customName);
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return BalmBlockEntityUtils.createUpdateTag(registries, output -> {
             saveAdditional(output);
             output.putBoolean("IsForcedOpen", doorAnimator.isForcedOpen());

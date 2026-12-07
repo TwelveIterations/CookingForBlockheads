@@ -14,7 +14,7 @@ public class OvenResultSlot extends Slot {
     private int removeCount;
 
     public OvenResultSlot(Player player, OvenBlockEntity tileEntity, Container container, int i, int x, int y) {
-        super(container, i, x, y);
+        super(container, i, x, y, Section.RESULT);
         this.player = player;
         this.tileEntity = tileEntity;
     }

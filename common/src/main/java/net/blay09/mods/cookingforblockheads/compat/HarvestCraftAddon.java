@@ -66,7 +66,8 @@ public class HarvestCraftAddon {
                 }
 
                 player.swing(hand, SwingAnimation.DEFAULT, true);
-                player.playSound(SoundEvents.WOOD_PLACE, 1f, 1f);
+
+                SoundEvents.WOOD.placeSound().ifPresent(sound -> player.playSound(sound, 1f, 1f));
                 return InteractionEventResult.SUCCESS;
             }
 

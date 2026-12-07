@@ -6,8 +6,8 @@ import net.minecraft.world.item.ItemStack;
 
 public class SlotOven extends Slot {
 
-    public SlotOven(Container container, int i, int x, int y) {
-        super(container, i, x, y);
+    public SlotOven(Container container, int i, int x, int y, Section section) {
+        super(container, i, x, y, section);
     }
 
     @Override

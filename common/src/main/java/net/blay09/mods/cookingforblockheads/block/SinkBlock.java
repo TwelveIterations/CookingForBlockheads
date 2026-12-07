@@ -16,12 +16,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
@@ -33,7 +32,7 @@ public class SinkBlock extends BaseKitchenBlock {
     private final DyeColor color;
 
     public SinkBlock(@Nullable DyeColor color, Properties properties) {
-        super(properties.sound(SoundType.STONE).strength(5f, 10f));
+        super(properties.sound(BlockSoundSets.STONE).strength(5f, 10f));
         this.color = color;
     }
 

@@ -21,7 +21,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.util.Mth;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.animal.cow.CowVariant;
 import net.minecraft.world.entity.animal.cow.CowVariants;
@@ -104,12 +103,12 @@ public class CowJarRenderer extends MilkJarRenderer<CowJarBlockEntity> {
             float relativeYaw = yawDegrees - blockYaw;
             while (relativeYaw > 180f) relativeYaw -= 360f;
             while (relativeYaw < -180f) relativeYaw += 360f;
-            renderState.cow.yRot = Mth.clamp(relativeYaw, -90f, 90f);
+            renderState.cow.yRot = Math.clamp(relativeYaw, -90f, 90f);
 
             double horizontalDistance = Math.sqrt(direction.x * direction.x + direction.z * direction.z);
             double pitch = Math.atan2(-direction.y, horizontalDistance);
             float pitchDegrees = (float) Math.toDegrees(pitch);
-            renderState.cow.xRot = Mth.clamp(pitchDegrees, -60f, 60f);
+            renderState.cow.xRot = Math.clamp(pitchDegrees, -60f, 60f);
         } else {
             renderState.cow.xRot = 0f;
             renderState.cow.yRot = 0f;

@@ -8,7 +8,8 @@ import net.blay09.mods.cookingforblockheads.component.MultiblockKitchenComponent
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
@@ -62,39 +63,39 @@ public class ModBlocks {
     }
 
     public static void initialize(BalmBlockRegistrar blocks) {
-        toolRack = blocks.register("tool_rack", ToolRackBlock::new, it -> it.sound(SoundType.WOOD).strength(2.5f))
+        toolRack = blocks.register("tool_rack", ToolRackBlock::new, it -> it.sound(BlockSoundSets.WOOD).strength(2.5f))
                 .withDefaultItem(configureTooltip(Component.translatable("tooltip.cookingforblockheads.tool_rack.description")))
                 .asDeferredBlock();
 
-        toaster = blocks.register("toaster", ToasterBlock::new, it -> it.sound(SoundType.METAL).strength(2.5f))
+        toaster = blocks.register("toaster", ToasterBlock::new, it -> it.sound(BlockSoundSets.METAL).strength(2.5f))
                 .withDefaultItem(configureTooltip(Component.translatable("tooltip.cookingforblockheads.toaster.description")))
                 .asDeferredBlock();
 
-        milkJar = blocks.register("milk_jar", MilkJarBlock::new, it -> it.sound(SoundType.GLASS).strength(0.6f))
+        milkJar = blocks.register("milk_jar", MilkJarBlock::new, it -> it.sound(BlockSoundSets.GLASS).strength(0.6f))
                 .withDefaultItem(configureTooltip(Component.translatable("tooltip.cookingforblockheads.milk_jar.description")))
                 .asDeferredBlock();
 
-        cowJar = blocks.register("cow_jar", CowJarBlock::new, it -> it.sound(SoundType.GLASS).strength(0.6f))
+        cowJar = blocks.register("cow_jar", CowJarBlock::new, it -> it.sound(BlockSoundSets.GLASS).strength(0.6f))
                 .withDefaultItem(configureTooltip(Component.translatable("tooltip.cookingforblockheads.cow_jar.description")))
                 .asDeferredBlock();
 
-        cookieJar = blocks.register("cookie_jar", CookieJarBlock::new, it -> it.sound(SoundType.GLASS).strength(0.6f))
+        cookieJar = blocks.register("cookie_jar", CookieJarBlock::new, it -> it.sound(BlockSoundSets.GLASS).strength(0.6f))
                 .withDefaultItem(configureTooltip(Component.translatable("tooltip.cookingforblockheads.cookie_jar.description")))
                 .asDeferredBlock();
 
-        spiceRack = blocks.register("spice_rack", SpiceRackBlock::new, it -> it.sound(SoundType.WOOD).strength(2.5f))
+        spiceRack = blocks.register("spice_rack", SpiceRackBlock::new, it -> it.sound(BlockSoundSets.WOOD).strength(2.5f))
                 .withDefaultItem(configureTooltip(Component.translatable("tooltip.cookingforblockheads.spice_rack.description")))
                 .asDeferredBlock();
 
-        fruitBasket = blocks.register("fruit_basket", FruitBasketBlock::new, it -> it.sound(SoundType.WOOD).strength(2.5f))
+        fruitBasket = blocks.register("fruit_basket", FruitBasketBlock::new, it -> it.sound(BlockSoundSets.WOOD).strength(2.5f))
                 .withDefaultItem(configureTooltip(Component.translatable("tooltip.cookingforblockheads.fruit_basket.description")))
                 .asDeferredBlock();
 
-        cuttingBoard = blocks.register("cutting_board", CuttingBoardBlock::new, it -> it.sound(SoundType.WOOD).strength(2.5f))
+        cuttingBoard = blocks.register("cutting_board", CuttingBoardBlock::new, it -> it.sound(BlockSoundSets.WOOD).strength(2.5f))
                 .withDefaultItem(configureTooltip(Component.translatable("tooltip.cookingforblockheads.cutting_board.description")))
                 .asDeferredBlock();
 
-        coffeeMachine = blocks.register("coffee_machine", CoffeeMachineBlock::new, it -> it.sound(SoundType.METAL).strength(2.5f))
+        coffeeMachine = blocks.register("coffee_machine", CoffeeMachineBlock::new, it -> it.sound(BlockSoundSets.METAL).strength(2.5f))
                 .withDefaultItem(configureTooltip(Component.translatable("tooltip.cookingforblockheads.coffee_machine.description")))
                 .asDeferredBlock();
 
@@ -104,14 +105,14 @@ public class ModBlocks {
         ovens = blocks.registerDiscriminated(colors,
                         DiscriminatedBlocks.suffixWith("oven"),
                         OvenBlock::new,
-                        it -> it.sound(SoundType.METAL).strength(5f, 10f))
+                        it -> it.sound(BlockSoundSets.METAL).strength(5f, 10f))
                 .withDefaultItems(configureTooltip(Component.translatable("tooltip.cookingforblockheads.oven.description")))
                 .asDiscriminatedBlocks();
 
         fridges = blocks.registerDiscriminated(colors,
                         DiscriminatedBlocks.suffixWith("fridge"),
                         FridgeBlock::new,
-                        it -> it.sound(SoundType.METAL).strength(5f, 10f))
+                        it -> it.sound(BlockSoundSets.METAL).strength(5f, 10f))
                 .withDefaultItems(configureTooltip(Component.translatable("tooltip.cookingforblockheads.fridge.description")))
                 .asDiscriminatedBlocks();
 
@@ -125,7 +126,7 @@ public class ModBlocks {
         kitchenFloors = blocks.registerDiscriminated(colors,
                         DiscriminatedBlocks.suffixWith("kitchen_floor"),
                         KitchenFloorBlock::new,
-                        it -> it.sound(SoundType.STONE).strength(0.8f))
+                        it -> it.sound(BlockSoundSets.STONE).strength(0.8f))
                 .withDefaultItems(configureTooltip(Component.translatable("tooltip.cookingforblockheads.kitchen_floor.description")))
                 .asDiscriminatedBlocks();
 

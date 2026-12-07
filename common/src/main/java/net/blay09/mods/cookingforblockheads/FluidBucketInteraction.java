@@ -16,19 +16,21 @@ public class FluidBucketInteraction {
     public static boolean use(FluidTank tank, Player player, InteractionHand hand) {
         ItemStack heldItem = player.getItemInHand(hand);
         Fluid fluid = heldItem.is(Items.BUCKET) ? tank.getFluid(0) : BuiltInRegistries.FLUID.stream()
-                .filter(it -> it.getBucket() == heldItem.getItem()).findFirst().orElse(Fluids.EMPTY);
-        if (fluid.isSame(Fluids.EMPTY)) {
+                .filter(it -> heldItem.is(it.getBucket())).findFirst().orElse(Fluids.EMPTY);
+        if (fluid == Fluids.EMPTY) {
             return false;
         }
 
         boolean draining = heldItem.is(Items.BUCKET);
         final var remainingItem = Balm.hooks().getCraftingRemainingItem(heldItem);
-        ItemStack result = draining ? new ItemStack(fluid.getBucket()) : remainingItem != null ? remainingItem.create() : ItemStack.EMPTY;
+        ItemStack result = draining
+                ? BuiltInRegistries.ITEM.get(fluid.getBucket()).map(ItemStack::new).orElse(ItemStack.EMPTY)
+                : remainingItem != null ? remainingItem.create() : ItemStack.EMPTY;
         if (result.isEmpty()) {
             return false;
         }
 
-        int transferred = draining ? tank.drain(0, fluid, FluidUnits.BUCKET, true) : tank.fill(0, fluid, FluidUnits.BUCKET, true);
+        long transferred = draining ? tank.drain(0, fluid, FluidUnits.BUCKET, true) : tank.fill(0, fluid, FluidUnits.BUCKET, true);
         if (transferred < FluidUnits.BUCKET) {
             return false;
         }

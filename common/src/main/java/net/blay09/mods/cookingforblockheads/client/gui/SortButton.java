@@ -5,7 +5,7 @@ import net.blay09.mods.cookingforblockheads.crafting.CraftableWithStatus;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 
@@ -22,7 +22,9 @@ public class SortButton extends Button {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
+        final var mouseX = guiGraphics.mouseX();
+        final var mouseY = guiGraphics.mouseY();
         this.isHovered = mouseX >= this.getX() && mouseY >= this.getY() && mouseX < this.getX() + this.width && mouseY < this.getY() + this.height;
 
         int texY = button.getIconTextureY();
@@ -32,7 +34,7 @@ public class SortButton extends Button {
             texY += 20;
         }
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, button.getIcon(), getX(), getY(), button.getIconTextureX(), texY, width, height, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, button.getIcon(), getX(), getY(), button.getIconTextureX(), texY, width, height, 256, 256);
     }
 
     public Comparator<CraftableWithStatus> getComparator(Player player) {

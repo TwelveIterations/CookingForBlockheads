@@ -15,7 +15,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -75,7 +74,7 @@ public class MilkJarBlock extends BaseKitchenBlock implements BucketPickup {
     public ItemStack pickupBlock(@Nullable LivingEntity entity, LevelAccessor level, BlockPos pos, BlockState state) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof MilkJarBlockEntity milkJar && milkJar.getFluidTank().getAmount(0) >= FluidUnits.BUCKET) {
-            int drained = milkJar.getFluidTank().drain(0, Compat.getMilkFluid(), FluidUnits.BUCKET, false);
+            long drained = milkJar.getFluidTank().drain(0, Compat.getMilkFluid(), FluidUnits.BUCKET, false);
             return drained >= FluidUnits.BUCKET ? new ItemStack(Items.MILK_BUCKET) : ItemStack.EMPTY;
         }
         return ItemStack.EMPTY;

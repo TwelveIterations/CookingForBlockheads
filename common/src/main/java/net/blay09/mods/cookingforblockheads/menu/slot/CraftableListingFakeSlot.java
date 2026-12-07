@@ -10,7 +10,7 @@ public class CraftableListingFakeSlot extends AbstractFakeSlot {
     private @Nullable CraftableWithStatus craftable;
 
     public CraftableListingFakeSlot(Container container, int slotId, int x, int y) {
-        super(container, slotId, x, y);
+        super(container, slotId, x, y, Section.CONTAINER);
     }
 
     @Override

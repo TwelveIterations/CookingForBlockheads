@@ -14,7 +14,7 @@ import net.blay09.mods.cookingforblockheads.kitchen.ConversingKitchenItemProvide
 import net.blay09.mods.cookingforblockheads.menu.FruitBasketMenu;
 import net.blay09.mods.cookingforblockheads.util.ItemUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -91,7 +91,7 @@ public class FruitBasketBlockEntity extends BlockEntity implements BalmMenuProvi
         output.storeNullable("CustomName", ComponentSerialization.CODEC, customName);
     }
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return BalmBlockEntityUtils.createUpdateTag(registries, this::saveAdditional);
     }
 

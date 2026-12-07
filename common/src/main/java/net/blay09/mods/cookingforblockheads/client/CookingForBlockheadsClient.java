@@ -17,12 +17,10 @@ import net.blay09.mods.cookingforblockheads.registry.CookingForBlockheadsRegistr
 import net.blay09.mods.kuma.api.Kuma;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay;
@@ -70,7 +68,8 @@ public class CookingForBlockheadsClient {
             }
 
             final var menu = screen.getMenu();
-            Slot hoverSlot = ((AbstractContainerScreenAccessor) screen).getHoveredSlot();
+            final var hoveredSlot = ((AbstractContainerScreenAccessor) screen).callGetHoveredSlot();
+            final var hoverSlot = hoveredSlot != null ? hoveredSlot.slot() : null;
             if (hoverSlot instanceof CraftableListingFakeSlot listingSlot && itemStack == hoverSlot.getItem()) {
                 final var selectedRecipeWithStatus = menu.getSelectedRecipe();
                 if (selectedRecipeWithStatus == null) {

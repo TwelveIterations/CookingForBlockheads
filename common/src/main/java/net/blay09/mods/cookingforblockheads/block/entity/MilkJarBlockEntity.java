@@ -12,7 +12,7 @@ import net.blay09.mods.cookingforblockheads.capability.KitchenItemProviderHolder
 import net.blay09.mods.cookingforblockheads.compat.Compat;
 import net.blay09.mods.cookingforblockheads.tag.ModItemTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -31,11 +31,11 @@ import java.util.Collection;
 
 public class MilkJarBlockEntity extends BlockEntity implements BalmFluidTankProvider, KitchenItemProviderHolder {
 
-    protected static final int MILK_CAPACITY = 32 * FluidUnits.BUCKET;
+    protected static final long MILK_CAPACITY = 32 * FluidUnits.BUCKET;
     protected final DefaultFluidTank milkTank = new DefaultFluidTank(MILK_CAPACITY) {
         @Override
         public boolean canFill(int slot, Fluid fluid) {
-            return fluid.isSame(Compat.getMilkFluid()) && super.canFill(slot, fluid);
+            return fluid == Compat.getMilkFluid() && super.canFill(slot, fluid);
         }
 
         @Override
@@ -64,7 +64,7 @@ public class MilkJarBlockEntity extends BlockEntity implements BalmFluidTankProv
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return BalmBlockEntityUtils.createUpdateTag(registries, this::saveAdditional);
     }
 
@@ -113,7 +113,7 @@ public class MilkJarBlockEntity extends BlockEntity implements BalmFluidTankProv
                     final var milkUnitsUsed = ingredientTokens.size();
                     final var milkUnitsAvailable = milkJar.getFluidTank().getAmount(0) / FluidUnits.BUCKET - milkUnitsUsed;
                     if (milkUnitsAvailable >= 1) {
-                        return new MilkJarIngredientToken(milkJar, new ItemStack(milkItem), greedy ? milkUnitsAvailable : 1);
+                        return new MilkJarIngredientToken(milkJar, new ItemStack(milkItem), Math.toIntExact(greedy ? milkUnitsAvailable : 1));
                     } else {
                         return null;
                     }
@@ -131,7 +131,7 @@ public class MilkJarBlockEntity extends BlockEntity implements BalmFluidTankProv
             final var milkUnitsUsed = ingredientTokens.size();
             final var milkUnitsAvailable = milkJar.getFluidTank().getAmount(0) / FluidUnits.BUCKET - milkUnitsUsed;
             if (milkUnitsAvailable >= 1) {
-                return new MilkJarIngredientToken(milkJar, itemStack, greedy ? milkUnitsAvailable : 0);
+                return new MilkJarIngredientToken(milkJar, itemStack, Math.toIntExact(greedy ? milkUnitsAvailable : 0));
             } else {
                 return null;
             }
