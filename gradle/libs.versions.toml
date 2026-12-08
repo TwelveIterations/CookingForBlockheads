@@ -1,6 +1,6 @@
 [versions]
-balm = "26.4.0.1-SNAPSHOT"
-shogi = "26.4.0.1-SNAPSHOT"
+balm = "26.4.0.1"
+shogi = "26.4.0.1"
 minecraft = "26.4"
 neoForm = "26.4-1"
 neoForge = "26.4.0.0-beta"
