@@ -112,6 +112,7 @@
     "tooltip.cookingforblockheads:toasted": "Toasted %s",
     "tooltip.cookingforblockheads:very_toasted": "Very Toasted Bread (do not eat)",
 
+    "container.cookingforblockheads.cooking_table": "Cooking Table",
     "container.cookingforblockheads.oven": "Cooking Oven",
     "container.cookingforblockheads.fridge": "Fridge",
     "container.cookingforblockheads.spice_rack": "Spice Rack",
