@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "group" : "connector",
   "key": {
     "C": "minecraft:yellow_terracotta",
     "S": "#c:stones"

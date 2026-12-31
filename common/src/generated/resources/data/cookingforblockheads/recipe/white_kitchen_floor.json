@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "group" : "kitchen_floor",
   "key": {
     "B": "minecraft:coal_block",
     "W": "minecraft:quartz_block"

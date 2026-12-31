@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "group" : "dye_cooking_table",
   "ingredients": [
     "#cookingforblockheads:dyed_cooking_tables",
     "minecraft:bone_meal"

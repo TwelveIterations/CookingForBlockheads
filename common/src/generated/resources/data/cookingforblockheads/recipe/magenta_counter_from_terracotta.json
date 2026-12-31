@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "group" : "counter",
   "key": {
     "B": "#c:chests/wooden",
     "C": "minecraft:magenta_terracotta",

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "group" : "dye_counter",
   "ingredients": [
     "#cookingforblockheads:counters",
     "#c:dyes/white"
