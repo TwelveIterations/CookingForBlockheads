@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "group" : "sink",
   "key": {
     "B": "minecraft:water_bucket",
     "C": "minecraft:terracotta",
