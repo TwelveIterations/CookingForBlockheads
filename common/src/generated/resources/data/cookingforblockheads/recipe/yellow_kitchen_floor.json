@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "group" : "kitchen_floor",
   "key": {
     "D": "#c:dyes/yellow",
     "F": "cookingforblockheads:white_kitchen_floor"

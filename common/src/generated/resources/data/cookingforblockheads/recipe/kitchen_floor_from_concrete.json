@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "group" : "kitchen_floor",
   "key": {
     "B": "minecraft:white_concrete",
     "W": "minecraft:black_concrete"
