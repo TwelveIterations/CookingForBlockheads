@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "group" : "fridge",
   "ingredients": [
     "#cookingforblockheads:fridges",
     "#c:dyes/light_blue"
