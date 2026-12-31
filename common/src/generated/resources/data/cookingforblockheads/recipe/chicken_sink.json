@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "group" : "chicken_sink",
   "key": {
     "H": "minecraft:hay_block",
     "S": "cookingforblockheads:sink",

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "group" : "dye_chicken_sink",
   "ingredients": [
     "#cookingforblockheads:chicken_sinks",
     "#c:dyes/light_gray"

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "group" : "chicken_sink",
   "key": {
     "E": "#minecraft:eggs",
     "H": "minecraft:hay_block",
